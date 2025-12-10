@@ -1,0 +1,116 @@
+{
+  "build_start": "2025-12-09T22:41:21.970213",
+  "context_metrics": {
+    "max_context_window": 200000,
+    "model": "claude-sonnet-4",
+    "by_phase": {
+      "phase_scout": {
+        "tokens_used": 1713,
+        "percentage": 0.86,
+        "zone": "smart",
+        "budget_allocated": 14000,
+        "over_budget": false,
+        "duration_seconds": 115.4,
+        "exit_code": 0,
+        "timestamp": "2025-12-09T22:42:07.721182"
+      },
+      "phase_architect": {
+        "tokens_used": 6851,
+        "percentage": 3.43,
+        "zone": "smart",
+        "budget_allocated": 14000,
+        "over_budget": false,
+        "duration_seconds": 264.27,
+        "exit_code": 0,
+        "timestamp": "2025-12-09T22:46:50.993532"
+      },
+      "phase_builder": {
+        "tokens_used": 5893,
+        "percentage": 2.95,
+        "zone": "smart",
+        "budget_allocated": 40000,
+        "over_budget": false,
+        "duration_seconds": 753.67,
+        "exit_code": 0,
+        "timestamp": "2025-12-09T22:59:44.094545"
+      },
+      "phase_test": {
+        "tokens_used": 3841,
+        "percentage": 1.92,
+        "zone": "smart",
+        "budget_allocated": 40000,
+        "over_budget": false,
+        "duration_seconds": 445.43,
+        "exit_code": 0,
+        "timestamp": "2025-12-09T23:07:52.029521"
+      },
+      "phase_architect_iteration_1": {
+        "tokens_used": 11329,
+        "percentage": 5.66,
+        "zone": "smart",
+        "budget_allocated": 14000,
+        "over_budget": false,
+        "duration_seconds": 99.32,
+        "exit_code": 0,
+        "timestamp": "2025-12-09T22:59:18.646303"
+      },
+      "phase_screenshot": {
+        "tokens_used": 1393,
+        "percentage": 0.7,
+        "zone": "smart",
+        "budget_allocated": 3000,
+        "over_budget": false,
+        "duration_seconds": 550.13,
+        "exit_code": 0,
+        "timestamp": "2025-12-09T23:17:32.540075"
+      },
+      "phase_documentation": {
+        "tokens_used": 494,
+        "percentage": 0.25,
+        "zone": "smart",
+        "budget_allocated": 10000,
+        "over_budget": false,
+        "duration_seconds": 172.47,
+        "exit_code": 0,
+        "timestamp": "2025-12-09T23:20:53.176309"
+      }
+    }
+  },
+  "phases": {
+    "phase_scout": {
+      "status": "completed",
+      "duration_seconds": 115.4,
+      "timestamp": "2025-12-09T22:42:07.721188"
+    },
+    "phase_architect": {
+      "status": "completed",
+      "duration_seconds": 264.27,
+      "timestamp": "2025-12-09T22:46:50.993540"
+    },
+    "phase_builder": {
+      "status": "completed",
+      "duration_seconds": 753.67,
+      "timestamp": "2025-12-09T22:59:44.094553"
+    },
+    "phase_test": {
+      "status": "completed",
+      "duration_seconds": 445.43,
+      "timestamp": "2025-12-09T23:07:52.029526"
+    },
+    "phase_architect_iteration_1": {
+      "status": "completed",
+      "duration_seconds": 99.32,
+      "timestamp": "2025-12-09T22:59:18.646309"
+    },
+    "phase_screenshot": {
+      "status": "completed",
+      "duration_seconds": 550.13,
+      "timestamp": "2025-12-09T23:17:32.540080"
+    },
+    "phase_documentation": {
+      "status": "completed",
+      "duration_seconds": 172.47,
+      "timestamp": "2025-12-09T23:20:53.176314"
+    }
+  }
+}

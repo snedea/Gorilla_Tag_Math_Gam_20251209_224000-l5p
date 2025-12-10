@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gorilla Tag Math Game - A fun math practice game for kids">
+    <title>Gorilla Tag Math Game</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="game-container" class="game-container">
+        <!-- Menu Screen -->
+        <div id="menu-screen" class="screen active">
+            <div class="menu-content">
+                <h1 class="game-title">
+                    <span class="gorilla-emoji">🦍</span>
+                    Gorilla Tag Math
+                    <span class="gorilla-emoji">🦍</span>
+                </h1>
+                <p class="tagline">Solve math problems to escape!</p>
+
+                <div class="menu-form">
+                    <div class="form-group">
+                        <label for="player-name">Your Name</label>
+                        <input type="text" id="player-name" maxlength="15" placeholder="Enter your name" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Difficulty</label>
+                        <div class="button-group difficulty-select">
+                            <button type="button" class="btn btn-option active" data-difficulty="easy">Easy</button>
+                            <button type="button" class="btn btn-option" data-difficulty="medium">Medium</button>
+                            <button type="button" class="btn btn-option" data-difficulty="hard">Hard</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Operations</label>
+                        <div class="button-group operations-select">
+                            <button type="button" class="btn btn-option active" data-operation="add">+</button>
+                            <button type="button" class="btn btn-option" data-operation="subtract">−</button>
+                            <button type="button" class="btn btn-option" data-operation="multiply">×</button>
+                            <button type="button" class="btn btn-option" data-operation="divide">÷</button>
+                        </div>
+                    </div>
+
+                    <button type="button" id="start-game-btn" class="btn btn-primary btn-large">
+                        Start Game
+                    </button>
+                </div>
+
+                <div class="menu-footer">
+                    <button type="button" id="view-scores-btn" class="btn btn-secondary">High Scores</button>
+                    <button type="button" id="toggle-sound-btn" class="btn btn-icon" aria-label="Toggle sound">
+                        <span class="sound-on">🔊</span>
+                        <span class="sound-off hidden">🔇</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="stat-box">
+                    <span class="stat-label">Score</span>
+                    <span id="score-display" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Streak</span>
+                    <span id="streak-display" class="stat-value">0</span>
+                </div>
+                <div class="stat-box timer-box">
+                    <span class="stat-label">Time</span>
+                    <span id="timer-display" class="stat-value">60</span>
+                </div>
+            </div>
+
+            <div class="game-main">
+                <div class="gorilla-status">
+                    <div id="gorilla-character" class="gorilla-character">
+                        <span class="gorilla-sprite">🦍</span>
+                    </div>
+                    <p id="gorilla-message" class="gorilla-message">Solve the problem!</p>
+                </div>
+
+                <div class="problem-container">
+                    <div id="problem-display" class="problem-display" aria-live="polite">
+                        <span class="problem-text">7 + 5 = ?</span>
+                    </div>
+                    <div id="feedback-display" class="feedback-display hidden"></div>
+                </div>
+
+                <div class="answer-section">
+                    <input type="text" id="answer-input" class="answer-input"
+                           inputmode="numeric" pattern="[0-9]*"
+                           placeholder="?" autocomplete="off" readonly>
+
+                    <div class="number-pad">
+                        <button type="button" class="btn btn-num" data-value="1">1</button>
+                        <button type="button" class="btn btn-num" data-value="2">2</button>
+                        <button type="button" class="btn btn-num" data-value="3">3</button>
+                        <button type="button" class="btn btn-num" data-value="4">4</button>
+                        <button type="button" class="btn btn-num" data-value="5">5</button>
+                        <button type="button" class="btn btn-num" data-value="6">6</button>
+                        <button type="button" class="btn btn-num" data-value="7">7</button>
+                        <button type="button" class="btn btn-num" data-value="8">8</button>
+                        <button type="button" class="btn btn-num" data-value="9">9</button>
+                        <button type="button" class="btn btn-num btn-clear" data-value="clear">C</button>
+                        <button type="button" class="btn btn-num" data-value="0">0</button>
+                        <button type="button" class="btn btn-num btn-submit" data-value="submit">✓</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen">
+            <div class="gameover-content">
+                <h2 class="gameover-title">Game Over!</h2>
+
+                <div class="gorilla-result">
+                    <span class="gorilla-sprite large">🦍</span>
+                </div>
+
+                <div class="final-stats">
+                    <div class="final-stat">
+                        <span class="final-stat-label">Final Score</span>
+                        <span id="final-score" class="final-stat-value">0</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="final-stat-label">Problems Solved</span>
+                        <span id="problems-solved" class="final-stat-value">0</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="final-stat-label">Best Streak</span>
+                        <span id="best-streak" class="final-stat-value">0</span>
+                    </div>
+                </div>
+
+                <div id="new-highscore" class="new-highscore hidden">
+                    <span class="trophy">🏆</span>
+                    New High Score!
+                    <span class="trophy">🏆</span>
+                </div>
+
+                <div class="gameover-buttons">
+                    <button type="button" id="play-again-btn" class="btn btn-primary btn-large">Play Again</button>
+                    <button type="button" id="back-to-menu-btn" class="btn btn-secondary">Main Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- High Scores Modal -->
+        <div id="highscores-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 class="modal-title">High Scores</h2>
+                <div id="highscores-list" class="highscores-list">
+                    <p class="no-scores">No scores yet. Play a game!</p>
+                </div>
+                <button type="button" id="close-scores-btn" class="btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
